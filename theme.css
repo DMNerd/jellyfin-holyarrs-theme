@@ -1,0 +1,87 @@
+/* HolyArrs look for Jellyfin 12. Dark theme only; TV screens keep Jellyfin's own look. */
+html[data-theme="dark"]:not(.layout-tv) {
+  --ha-bg: #0b0b0c; --ha-s1: #161618; --ha-s2: #1e1e21; --ha-s3: #2a2a2e;
+  --ha-line: #ffffff17; --ha-line2: #ffffff2e;
+  --ha-text: #f5f5f7; --ha-muted: #a1a1a6;
+  --ha-accent: #ff453a; --ha-fill: #d42d24; --ha-fill2: #c42a21;
+  --ha-glass: rgba(22,22,24,.72); --ha-blur: blur(18px) saturate(1.4);
+  --ha-r-btn: 10px; --ha-r-card: 12px; --ha-r-panel: 16px; --ha-r-modal: 20px;
+  --jf-palette-primary-main: var(--ha-fill); --jf-palette-primary-mainChannel: 212 45 36;
+  --jf-palette-primary-light: var(--ha-accent); --jf-palette-primary-dark: var(--ha-fill2); --jf-palette-primary-contrastText: #fff;
+  --jf-palette-secondary-main: var(--ha-accent); --jf-palette-secondary-mainChannel: 255 69 58; --jf-palette-secondary-contrastText: #fff;
+  --jf-palette-background-default: var(--ha-bg); --jf-palette-background-paper: var(--ha-s1);
+  --jf-palette-text-primary: var(--ha-text); --jf-palette-text-secondary: var(--ha-muted);
+  --jf-palette-divider: var(--ha-line);
+  --jf-palette-AppBar-defaultBg: var(--ha-glass); --jf-palette-AppBar-transparentBg: transparent;
+  --jf-card-borderRadius: var(--ha-r-card);
+}
+html[data-theme="dark"]:not(.layout-tv) {
+  & body, & .MuiTypography-root, & .MuiButtonBase-root, & .MuiInputBase-root, & button, & input, & select, & textarea, & h1, & h2, & h3 { font-family: "Geist", "Noto Sans", sans-serif; }
+  & h1, & h2, & h3, & .sectionTitle, & .itemName { font-weight: 650; letter-spacing: -.015em; }
+  & .backgroundContainer { background-color: var(--ha-bg); }
+  & .backgroundContainer.withBackdrop { background: linear-gradient(rgba(11,11,12,.55), rgba(11,11,12,.92) 70%); }
+  &, & body, & .preload { background-color: var(--ha-bg); }
+  & body, & h1, & h2, & h3, & .sectionTitle, & .sectionTitleTextButton, & .cardText-first, & .cardText:not(.cardText-secondary), & .itemName, & .listItemBodyText:not(.secondary) { color: var(--ha-text); }
+
+  /* Bars and menus */
+  & header.MuiAppBar-root, & .skinHeader-withBackground { background: var(--ha-glass); backdrop-filter: var(--ha-blur); -webkit-backdrop-filter: var(--ha-blur); border-bottom: 1px solid var(--ha-line); box-shadow: none; background-image: none; }
+  & .MuiDrawer-paper, & .mainDrawer { background: var(--ha-s1); border-right: 1px solid var(--ha-line); background-image: none; }
+  & .MuiListItemButton-root { border-radius: var(--ha-r-btn); margin-inline: 8px; }
+  & .MuiListItemButton-root.Mui-selected { background: #ff453a29; }
+  & .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root { color: var(--ha-accent); }
+  & .MuiMenu-paper, & .MuiPopover-paper, & .MuiDialog-paper, & .dialog:not(.dialog-fullscreen) { background: rgba(30,30,33,.86); backdrop-filter: var(--ha-blur); -webkit-backdrop-filter: var(--ha-blur); border: 1px solid var(--ha-line2); border-radius: var(--ha-r-panel); background-image: none; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  & .actionSheetMenuItem { border-radius: var(--ha-r-btn); }
+
+  /* Buttons and fields */
+  & .MuiButton-root, & .emby-button.raised, & .raised { border-radius: var(--ha-r-btn); text-transform: none; font-weight: 600; }
+  & .raised { background: #ffffff1f; border: 1px solid var(--ha-line); color: var(--ha-text); }
+  & .raised:hover, & .raised:focus { background: #ffffff29; }
+  & .button-submit, & .button-submit:focus { background: var(--ha-fill); color: #fff; border-color: transparent; }
+  & .button-submit:hover { background: var(--ha-fill2); }
+  & .button-link, & .sectionTitleTextButton:hover, & a.button-link { color: var(--ha-accent); }
+  & .emby-input, & .emby-textarea, & .emby-select-withcolor { background: var(--ha-s2); border: 1px solid var(--ha-line); border-radius: var(--ha-r-btn); color: var(--ha-text); }
+  & .emby-input:focus, & .emby-textarea:focus, & .emby-select-withcolor:focus { border-color: var(--ha-accent); }
+  & :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--ha-accent); outline-offset: 2px; }
+
+  /* Posters */
+  & .cardScalable, & .cardImageContainer, & .cardContent, & .cardOverlayContainer, & .blurhash-canvas { border-radius: var(--ha-r-card); }
+  & .card .cardBox:not(.visualCardBox) .cardScalable { background: var(--ha-s1); box-shadow: 0 0 0 1px var(--ha-line), 0 4px 12px rgba(0,0,0,.3); transition: transform .18s ease, box-shadow .18s ease; }
+  & .visualCardBox { background: var(--ha-s1); border: 1px solid var(--ha-line); border-radius: var(--ha-r-card); box-shadow: none; }
+  & .cardText-secondary { color: var(--ha-muted); }
+  & .playedIndicator, & .countIndicator { background: var(--ha-fill); color: #fff; box-shadow: none; }
+  & .itemProgressBar { background: #ffffff29; border-radius: 99px; overflow: hidden; }
+  & .itemProgressBarForeground { background: var(--ha-accent); }
+  & .cardOverlayFab-primary { background: var(--ha-fill); }
+
+  /* Details page */
+  & .detailPagePrimaryContainer, & .detailRibbon { background: rgba(22,22,24,.62); backdrop-filter: var(--ha-blur); -webkit-backdrop-filter: var(--ha-blur); }
+  & .detailButton { border-radius: var(--ha-r-btn); }
+  & .detailButton:hover { color: var(--ha-text); background: #ffffff1f; }
+  & .detailButton.btnPlay, & .detailButton.btnReplay { background: var(--ha-fill); color: #fff; }
+  & .detailButton.btnPlay:hover, & .detailButton.btnReplay:hover { background: var(--ha-fill2); }
+  & .playstatebutton-icon-played, & .ratingbutton-icon-withrating { color: var(--ha-accent); }
+  & .listItem { border-radius: var(--ha-r-card); }
+  & .listItem:hover { background: #ffffff0d; }
+  & .paperList { background: var(--ha-s1); border: 1px solid var(--ha-line); border-radius: var(--ha-r-panel); }
+
+  /* Tabs, sliders, checkboxes, player */
+  & .emby-tab-button { color: var(--ha-muted); }
+  & .emby-tab-button-active { color: var(--ha-text); }
+  & .mdl-slider-background-lower { background-color: var(--ha-accent); }
+  & .mdl-slider::-webkit-slider-thumb { background: var(--ha-accent); }
+  & .mdl-slider::-moz-range-thumb { background: var(--ha-accent); }
+  & .emby-checkbox:checked + span + .checkboxOutline { background: var(--ha-fill); border-color: var(--ha-fill); }
+  & .mdl-spinner__layer { border-color: var(--ha-accent); }
+  & .nowPlayingBar { background: var(--ha-glass); backdrop-filter: var(--ha-blur); -webkit-backdrop-filter: var(--ha-blur); border-top: 1px solid var(--ha-line); }
+}
+
+/* Sign-in: one glass panel, as in HolyArrs */
+html[data-theme="dark"]:not(.layout-tv) #loginPage {
+  & > .padded-left { width: min(27rem, calc(100% - 2rem)); box-sizing: border-box; margin: 5rem auto 2rem; padding: 2rem 2.2rem;
+    background: var(--ha-glass); backdrop-filter: var(--ha-blur); -webkit-backdrop-filter: var(--ha-blur);
+    border: 1px solid var(--ha-line2); border-radius: var(--ha-r-modal); }
+  & .manualLoginForm { width: 100%; max-width: none; margin: 0; padding: 0; }
+  & h1 { margin: 0 0 1.4rem; font-size: 1.9rem; text-align: center; }
+  & .emby-input { padding: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-theme="dark"] .cardScalable { transition: none !important; } }
